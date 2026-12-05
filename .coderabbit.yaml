@@ -14,6 +14,9 @@ reviews:
   auto_approvals:
     enabled: true
     allow_author_approval: false
+    # Without a threshold every actionable finding blocks approval, even a Trivial one the author has answered.
+    # Major and Critical findings still request changes; lower ones stay visible as advice.
+    min_blocking_severity: major
   sequence_diagrams: false
   estimate_code_review_effort: false
   suggested_labels: false
