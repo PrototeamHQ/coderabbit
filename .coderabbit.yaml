@@ -177,17 +177,18 @@ reviews:
   pre_merge_checks:
     title:
       mode: warning
-      requirements: "Follow the title rules in the repository's CONTRIBUTING.md, if it has any (for example Conventional Commits, a `!` for a breaking change, and a length limit)."
+      requirements: "Follow the title rules in the repository's CONTRIBUTING.md, if it has any (for example Conventional Commits, a `!` for a breaking change, and a length limit). Pass when the repository has no CONTRIBUTING.md or it sets no title rules."
     custom_checks:
       # A failed error-mode check withholds the automatic approval until it passes or is ignored on the
-      # pull request; a warning-mode failure only shows. An inconclusive result never blocks.
+      # pull request; a warning-mode failure only shows. CodeRabbit counts an inconclusive result as
+      # failed, so a check with no rules to check passes instead.
       - name: Project rules
         mode: error
         instructions: |
           Pass when the pull request breaks none of the rules in the repository's CONTRIBUTING.md and
           AGENTS.md on its base branch, including rules about the title, commit messages, docs and
-          changelog. Fail and name each broken rule, with file:line, when it breaks one. Inconclusive when
-          the repository has neither file.
+          changelog. Fail and name each broken rule, with file:line, when it breaks one. Pass when the
+          repository has neither file: it then has no project rules to break.
 chat:
   allow_non_org_members: false
 knowledge_base:
